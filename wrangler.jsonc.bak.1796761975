@@ -1,0 +1,38 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "ais-cf-ai-gw",
+  "main": ".open-next/worker.js",
+  "compatibility_date": "2026-10-01",
+  "compatibility_flags": [
+    "nodejs_compat"
+  ],
+  "assets": {
+    "directory": ".open-next/assets",
+    "binding": "ASSETS"
+  },
+  "vars": {
+    "AI_GATEWAY_ID": "ais-mcore-gw",
+    "DOMAIN_SCOPE": "isolated-mcore",
+    "AISEC_ENFORCED": "true"
+  },
+  "ai": {
+    "binding": "AI"
+  },
+  "vectorize": [
+    {
+      "binding": "VECTORIZE",
+      "index_name": "ais-mcore-vec",
+      "remote": true
+    }
+  ],
+  "observability": {
+    "enabled": true
+  },
+  "routes": [
+    {
+      "pattern": "shorbornoai.com",
+      "custom_domain": true
+    }
+  ],
+  "workers_dev": true
+}

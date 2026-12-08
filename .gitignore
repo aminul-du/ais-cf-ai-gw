@@ -1,0 +1,12 @@
+node_modules/
+.pnpm-store/
+.open-next/
+.next/
+dist/
+.wrangler/
+.dev.vars
+wrangler.jsonc.backup*
+.env
+.env.*
+.DS_Store
+*.log

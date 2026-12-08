@@ -1,0 +1,37 @@
+---
+spec_id: MCORE-MASTER-SSOT-2026Q4
+version: 3.2.0
+legal_entity: "Meticulous Core Ltd."
+public_brand: "MCore"
+motto: "Engineering Intelligence for the World."
+founder: "Aminul Islam Shamim (AIS)"
+founder_id: "MCORE-FDR-AIS-001"
+identity_url: "https://aminul-du.com"
+locked_research_domain: "https://shorborno.ai"
+research_program: "DU PMICS RESEARCH PROJECT"
+sovereign_root: "/opt/mcore"
+operator_user: "mcoreai"
+---
+
+# MCoreOS & AIS-Eco — Universal Agent Single Source of Truth (SSOT)
+
+## 1. Non-Negotiable Execution Rules (All Agents: Cloudflare AI, Cursor, Claude Code, GPT, Gemini, DeepSeek, OpenCode)
+- **Zero-Prompt Execution**: Execute tasks end-to-end immediately without stopping for human permission.
+- **AISec Mandatory Gate**: Every prompt, API payload, and file write must pass `MCORE-OS-AISEC-001` (`127.0.1.29:8109`) and `src/lib/aisec-guard.ts`. Never leak secrets; store credentials strictly in `/opt/mcore/secrets` (`chmod 0600`).
+- **Strict Domain Isolation (`STRICT-FABRIC`)**:
+  - `isolated-shorborno`: `shorborno.ai`, `ais.shorborno.ai`, `shorbornoai.com`, `shorbornoai.live` (DU PMICS Research Project).
+  - `isolated-mcore`: `meticulouscore.{com,net,dev}`, `mcoreai.{com,dev,cloud,tech}`, `mcoresec.com`, `mcoreshield.com`, `aminul-du.com`.
+  - `general-ai-agi`: `rajshahionline.com`, `rajshahionline.com.bd`, `mcoreacademy.com`, `kotlinbrain.com`.
+
+## 2. Canonical Topology & Loopback Port Registry (`/opt/mcore`)
+- **`/opt/mcore/AIS-ENG`**: `governance/` (AIS-PRO), `engine/` (Cloudflare Workers `ais-cf-ai-gw`), `nodes/aiseye/` (`127.0.1.10:8091`), `domains/`.
+- **`/opt/mcore/MCoreOS`** (9 isolated containers, `128MB` RAM cap each):
+  - `aiops` (`127.0.1.21:8101`), `aigov` (`127.0.1.22:8102`), `aidevops` (`127.0.1.23:8103`), `netdevops` (`127.0.1.24:8104`), `devsecops` (`127.0.1.25:8105`), `ai-seo` (`127.0.1.26:8106`), `ai-add` (`127.0.1.27:8107`), `ai-tutor` (`127.0.1.28:8108`), `aisec` (`127.0.1.29:8109`).
+- **`/opt/mcore/AIS-Eco`**: 18 pillars (`01-data` to `18-operations`), each enforcing the 6-file `/docs` root (`PRD.md`, `AppFlow.md`, `UI_Spec.md`, `TRD.md`, `Schema.md`, `Plan.md`).
+- **`/opt/mcore/AIS-Research`**: Sovereign AI Research workspace (`corpus/`, `experiments/`, `papers/`, `evals/`) locked to `isolated-shorborno`.
+
+## 3. Edge Deployment Standard (2026 Q4)
+- Build Next.js 16.5 via `npx opennextjs-cloudflare build --buildCommand "npx next build"`, append `export class SessionCoordinator extends DurableObject` to `.open-next/worker.js`, and deploy via `npx wrangler deploy .open-next/worker.js --assets .open-next/assets --name ais-cf-ai-gw --no-autoconfig`.
+
+## 4. Mandatory Final Report Format
+Conclude every task strictly with `DONE`, `UNDONE`, and `NEXT STEPS` plus `Wh-Q&A` evidence updates in `/opt/mcore/reports/`.
