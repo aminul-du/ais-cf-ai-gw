@@ -24,7 +24,13 @@
     ],
     "types": [
       "./worker-configuration.d.ts"
-    ]
+    ],
+    "baseUrl": ".",
+    "paths": {
+      "@/*": [
+        "./src/*"
+      ]
+    }
   },
   "include": [
     "next-env.d.ts",
