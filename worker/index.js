@@ -42,7 +42,7 @@ export default {
       const body = await request.json();
       
       // FORCE the real model name, ignoring whatever OpenCode sends
-      const realModel = "@cf/qwen/qwen2.5-coder-32b-instruct";
+      const realModel = "@cf/meta/llama-3.3-70b-instruct-fp8-fast";
       
       if (body.stream) {
         const aiStream = await env.AI.run(realModel, { 
