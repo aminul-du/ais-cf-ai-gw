@@ -35,40 +35,58 @@ function createOpenCodeSafeStream(rawStream) {
 export default {
   async fetch(request, env, ctx) {
     if (request.method === "OPTIONS") return new Response(null, { headers: CORS_HEADERS });
-
     const url = new URL(request.url);
 
-    // 1. OpenCode Endpoint (SSE Sanitizer)
+    // 1. OpenCode Endpoint (Handles both Streaming and Non-Streaming)
     if (url.pathname === "/v1/chat/completions" && request.method === "POST") {
       const body = await request.json();
-      const model = body.model || "@cf/qwen/qwen2.5-coder-32b-instruct";
+      
+      // FORCE the real model name, ignoring whatever OpenCode sends
+      const realModel = "@cf/qwen/qwen2.5-coder-32b-instruct";
+      
       if (body.stream) {
-        const aiStream = await env.AI.run(model, { messages: body.messages || [], stream: true });
+        const aiStream = await env.AI.run(realModel, { 
+          messages: body.messages || [], 
+          stream: true 
+        });
         return new Response(aiStream.pipeThrough(createOpenCodeSafeStream()), {
           headers: { ...CORS_HEADERS, "Content-Type": "text/event-stream; charset=utf-8" }
         });
+      } else {
+        const result = await env.AI.run(realModel, { 
+          messages: body.messages || [], 
+          max_tokens: 4096 
+        });
+        return Response.json({
+          id: `chatcmpl-${Date.now()}`,
+          object: "chat.completion",
+          created: Math.floor(Date.now() / 1000),
+          model: realModel,
+          choices: [{
+            index: 0,
+            message: { role: "assistant", content: String(result.response || "") },
+            finish_reason: "stop"
+          }]
+        }, { headers: CORS_HEADERS });
       }
     }
 
-    // 2. Web UI Chat Endpoint (Accepts both 'prompt' and 'messages')
+    // 2. Web UI Chat Endpoint
     if (url.pathname === "/api/chat" && request.method === "POST") {
       const body = await request.json();
       const messages = body.messages || [{ role: "user", content: body.prompt || "" }];
-      
       const result = await env.AI.run("@cf/meta/llama-3.3-70b-instruct-fp8-fast", { 
         messages: messages, 
         max_tokens: 2048 
       });
-      
       return Response.json({ 
         ok: true, 
-        response: result.response,
-        modelUsed: "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
-        gatewayId: "direct-workers-ai"
+        reply: result.response,
+        model: "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+        route: "direct-workers-ai"
       }, { headers: CORS_HEADERS });
     }
 
-    // 3. Fallback to OpenNext for your actual Frontend UI
     return openNextWorker.fetch(request, env, ctx);
   }
 };
