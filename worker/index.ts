@@ -1,6 +1,9 @@
+const MCORE_PRIMARY_CODING_MODEL = "@cf/qwen/qwen2.5-coder-32b-instruct";
+const MCORE_FALLBACK_MODEL = "@cf/meta/llama-3.3-70b-instruct-fp8-fast";
+
 
 async function runWorkersAiChat(env: any, body: any): Promise<string> {
-  const model = (body && body.model) || "@cf/meta/llama-3.3-70b-instruct-fp8-fast";
+  const model = (body && body.model) || MCORE_PRIMARY_CODING_MODEL;
   const lastMsg = Array.isArray(body && body.messages) && body.messages.length > 0
     ? body.messages[body.messages.length - 1]?.content
     : undefined;
@@ -19,7 +22,7 @@ async function runWorkersAiChat(env: any, body: any): Promise<string> {
       raw = await env.AI.run(model, input);
     }
   } else {
-    raw = await env.AI.run(model, input);
+    raw = await env.AI.run(MCORE_FALLBACK_MODEL, input);
   }
 
   const text =

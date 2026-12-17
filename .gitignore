@@ -10,3 +10,4 @@ wrangler.jsonc.backup*
 .env.*
 .DS_Store
 *.log
+.backups/

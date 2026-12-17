@@ -9,7 +9,13 @@ export async function runGatewayInference(env: Env, prompt: string, domainScope:
     const r = (await env.AI.run(model as keyof AiModels, { messages }, gw)) as { response?: string };
     if (r?.response) return { response: r.response, modelUsed: model, domainScope, gatewayId: gw.gateway.id };
     throw new Error("empty");
-  } catch {
+  } catch { /* MCORE_DIRECT_QWEN_FIRST */
+    try {
+      const qwenDirect = await env.AI.run("@cf/qwen/qwen2.5-coder-32b-instruct", { messages });
+      if (qwenDirect?.response) {
+        return { response: qwenDirect.response, modelUsed: "@cf/qwen/qwen2.5-coder-32b-instruct", domainScope, gatewayId: "direct-workers-ai" };
+      }
+    } catch {} /* MCORE_QWEN_DIRECT_RETRY */
     const fb = (await env.AI.run(fallback as keyof AiModels, { messages })) as { response?: string };
     return { response: fb?.response ?? "", modelUsed: fallback, domainScope, gatewayId: "direct-workers-ai" };
   }
