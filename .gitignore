@@ -11,3 +11,4 @@ wrangler.jsonc.backup*
 .DS_Store
 *.log
 .backups/
+tsconfig.tsbuildinfo

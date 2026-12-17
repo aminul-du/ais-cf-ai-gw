@@ -1,7 +1,7 @@
 # MCore Cloudflare Workers AI & Local Environment Readiness Lock
 
 - **Authority / Host:** `MCORE-FDR-AIS-001` (Debian 13 / WSL2)
-- **Worker Service:** `ais-cf-ai-gw` (Version `3ca7acdd-35e1-4881-bf45-5371d376952c`)
+- **Worker Service:** `ais-cf-ai-gw` (Version `09fce6d8-aea3-4954-8306-62917a4e0275`)
 - **Public Endpoints:** `https://ais-cf-ai-gw.me-419.workers.dev` and `https://console.shorbornoai.com`
 - **Primary Model:** `@cf/qwen/qwen2.5-coder-32b-instruct` (Fallback: `@cf/meta/llama-3.3-70b-instruct-fp8-fast`)
 - **OpenCode Sanitized Edge Route:** `/api/openai/v1/chat/completions`
