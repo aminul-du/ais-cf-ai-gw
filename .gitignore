@@ -1,14 +1,9 @@
 node_modules/
-.pnpm-store/
-.open-next/
 .next/
-dist/
+.open-next/
 .wrangler/
 .dev.vars
-wrangler.jsonc.backup*
-.env
-.env.*
-.DS_Store
-*.log
 .backups/
 tsconfig.tsbuildinfo
+*.log
+.DS_Store

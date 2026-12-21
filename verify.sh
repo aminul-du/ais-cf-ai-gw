@@ -1,0 +1,1 @@
+scripts/ops/verify.sh

@@ -1,0 +1,1 @@
+scripts/ops/probe-mcp.sh

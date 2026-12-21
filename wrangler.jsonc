@@ -16,8 +16,8 @@
     "AISEC_ENFORCED": "true"
   },
   "ai": {
-    "binding": "AI"
-  },
+    "binding": "AI",
+    "remote": true},
   "vectorize": [
     {
       "binding": "VECTORIZE",
@@ -48,5 +48,8 @@
       "type": "durable-object",
       "storage": "sqlite"
     }
+  },
+  "dev": {
+    "port": 8788
   }
 }
