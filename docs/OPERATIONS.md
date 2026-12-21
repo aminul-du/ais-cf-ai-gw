@@ -34,3 +34,19 @@ Local token verification: GET https://api.cloudflare.com/client/v4/accounts/{acc
 
 8787 - Separate project (workerd pid 352700) - Do not touch
 8788 - AIS-ENG engine (wrangler dev) - Pinned via dev.port
+
+## Port Inspection Without lsof (Debian 13)
+
+This host does not have lsof installed. Use:
+
+    ss -tlnp | grep ':8788'
+
+Safe status helper:
+
+    bash scripts/ops/port-status-8788.sh
+
+Safe cleanup helper (only kills AIS-ENG wrangler/workerd PIDs; never 8787):
+
+    bash scripts/ops/safe-free-8788.sh
+
+If port 8788 is already served by /opt/mcore/AIS-ENG/engine/.../workerd, the dev server is active. Do not start a second wrangler dev.
