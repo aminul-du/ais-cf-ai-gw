@@ -48,7 +48,7 @@ cat > "$BACKUP/DOMAIN_API_SNIPPET.rs" <<'EOF_RS'
 // Add to Pulse Axum router:
 //
 // async fn api_domains() -> impl IntoResponse {
-//     match tokio::fs::read_to_string("/opt/mcore/AIS-129/domains/master-domain-register.json").await {
+//     match tokio::fs::read_to_string("/opt/mcore/AIS-ENG/domains/master-domain-register.json").await {
 //         Ok(s) => (StatusCode::OK, [(header::CONTENT_TYPE, "application/json")], s),
 //         Err(_) => (StatusCode::NOT_FOUND, [(header::CONTENT_TYPE, "application/json")], "{\"error\":\"register missing\"}".to_string()),
 //     }

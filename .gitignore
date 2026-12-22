@@ -10,3 +10,5 @@ tsconfig.tsbuildinfo
 .env
 .env.local
 mcp_servers/.env
+logs/
+*.pid

@@ -2,7 +2,7 @@
 # public-reachability-debian.sh — compare Debian local resolver vs public resolvers
 set -uo pipefail
 HOSTS=(pulse.mcoreai.com arena.mcoreai.com mcp.mcoreai.com console.shorbornoai.com ais-dev.mcoreacademy.com safely.shorbornoai.com mcoresec.com shorbornoai.com twin.shorbornoai.com)
-OUT="/opt/mcore/AIS-129" # replaced below
+OUT="/opt/mcore/AIS-ENG" # replaced below
 OUT="/opt/mcore/AIS-ENG/governance/evidence/$(date -u +%Y%m%d-%H%M%S)"
 mkdir -p "$OUT"
 for h in "${HOSTS[@]}"; do

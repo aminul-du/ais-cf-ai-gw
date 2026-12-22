@@ -292,7 +292,7 @@ manifest = {
         "Cargo.toml": sha(src/"Cargo.toml")
     },
     "routes_expected": ["/", "/health", "/api/overview", "/api/discovery", "/api/evidence", "/api/live", "/api/domains"],
-    "domain_register": "/opt/mcore/AIS-129/domains/master-domain-register.json",
+    "domain_register": "/opt/mcore/AIS-ENG/domains/master-domain-register.json",
     "port": 18091,
     "systemd_or_manual": "see governance",
     "recorded_at": datetime.datetime.utcnow().isoformat() + "Z"

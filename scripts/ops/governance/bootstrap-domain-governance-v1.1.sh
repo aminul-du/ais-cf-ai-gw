@@ -400,7 +400,7 @@ cat > "$OPS_GOV/public-reachability-debian.sh" <<'EOF_REACH'
 # public-reachability-debian.sh — compare Debian local resolver vs public resolvers
 set -uo pipefail
 HOSTS=(pulse.mcoreai.com arena.mcoreai.com mcp.mcoreai.com console.shorbornoai.com ais-dev.mcoreacademy.com safely.shorbornoai.com mcoresec.com shorbornoai.com twin.shorbornoai.com)
-OUT="/opt/mcore/AIS-129" # replaced below
+OUT="/opt/mcore/AIS-ENG" # replaced below
 OUT="/opt/mcore/AIS-ENG/governance/evidence/$(date -u +%Y%m%d-%H%M%S)"
 mkdir -p "$OUT"
 for h in "${HOSTS[@]}"; do
@@ -442,7 +442,7 @@ cat > "$PULSE_OPS/pulse-inventory-menu.sh" <<'EOF_MENU'
 #!/usr/bin/env bash
 set -uo pipefail
 PULSE_INV="/opt/mcore/AIS-ENG/domains/pulse.mcoreai.com/inventory.json"
-AUDIT_DIR="/opt/mcore/AIS-129/engine/scripts/ops/pulse" # corrected below
+AUDIT_DIR="/opt/mcore/AIS-ENG/engine/scripts/ops/pulse" # corrected below
 AUDIT_DIR="/opt/mcore/AIS-ENG/engine/scripts/ops/pulse"
 GOV="/opt/mcore/AIS-ENG/governance"
 TS=$(date -u +%Y%m%d-%H%M%S)

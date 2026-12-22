@@ -2,7 +2,7 @@
 # confirm-pulse-web-inventory.sh — read-only confirmation of pulse.mcoreai.com web inventory
 set -uo pipefail
 
-BASE="/opt/mcore/AIS-129" # corrected below
+BASE="/opt/mcore/AIS-ENG" # corrected below
 BASE="/opt/mcore/AIS-ENG"
 PULSE_DIR="$BASE/domains/pulse.mcoreai.com"
 PULSE_OPS="$BASE/engine/scripts/ops/pulse"
@@ -155,7 +155,7 @@ while true; do
     2) python3 -c 'import json; d=json.load(open("/opt/mcore/AIS-ENG/domains/pulse.mcoreai.com/inventory.json")); [print(s["service"], s["port"], s["endpoint"], "HTTP", s["http_ui"]) for s in d["service_matrix"]]';;
     3) bash /opt/mcore/AIS-ENG/engine/scripts/ops/pulse/confirm-pulse-web-inventory.sh;;
     4) bash /opt/mcore/AIS-ENG/engine/scripts/ops/governance/chain-audit-11step.sh;;
-    5) bash /opt/mcore/AIS-129/engine/scripts/ops/governance/public-reachability-debian.sh 2>/dev/null || bash /opt/mcore/AIS-ENG/engine/scripts/ops/governance/public-reachability-debian.sh;;
+    5) bash /opt/mcore/AIS-ENG/engine/scripts/ops/governance/public-reachability-debian.sh 2>/dev/null || bash /opt/mcore/AIS-ENG/engine/scripts/ops/governance/public-reachability-debian.sh;;
     6) bash /opt/mcore/AIS-ENG/engine/scripts/ops/pulse/pulse-ui-audit.sh;;
     7) cat /opt/mcore/AIS-ENG/governance/DNS_REQUIRED_RECORDS_v1.1.0.md;;
     0) break;;
