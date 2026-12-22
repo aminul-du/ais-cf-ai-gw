@@ -7,7 +7,6 @@
 import openNextWorker from "../.open-next/worker.js";
 import { SessionCoordinator } from "./session-do";
 export { SessionCoordinator };
-
 // Re-export the REAL SessionCoordinator (not OpenNext's empty stub)
 export interface Env {
   AI: any;
