@@ -31,6 +31,97 @@ const json = (d: unknown, s = 200) =>
     headers: { "content-type": "application/json; charset=utf-8", ...CORS },
   });
 
+
+function jsonResp(d: unknown, s = 200): Response {
+  return new Response(JSON.stringify(d), {
+    status: s,
+    headers: { "content-type": "application/json; charset=utf-8", ...CORS },
+  });
+}
+
+
+async function mcpListTools(): Promise<any> {
+  const url = "https://mcp.mcoreai.com/mcp";
+  const accept = "application/json, text/event-stream";
+
+  const initBody = {
+    jsonrpc: "2.0",
+    id: 1,
+    method: "initialize",
+    params: {
+      protocolVersion: "2025-06-18",
+      capabilities: {},
+      clientInfo: { name: "ais-cf-ai-gw", version: "1.0" },
+    },
+  };
+  const initRes = await fetch(url, {
+    method: "POST",
+    headers: { "content-type": "application/json", accept },
+    body: JSON.stringify(initBody),
+  });
+  const sid = initRes.headers.get("mcp-session-id") || "";
+  const initText = await initRes.text();
+
+  const notifyRes = await fetch(url, {
+    method: "POST",
+    headers: {
+      "content-type": "application/json",
+      accept,
+      "mcp-session-id": sid,
+      "mcp-protocol-version": "2025-06-18",
+    },
+    body: JSON.stringify({ jsonrpc: "2.0", method: "notifications/initialized", params: {} }),
+  });
+
+  const listRes = await fetch(url, {
+    method: "POST",
+    headers: {
+      "content-type": "application/json",
+      accept,
+      "mcp-session-id": sid,
+      "mcp-protocol-version": "2025-06-18",
+    },
+    body: JSON.stringify({ jsonrpc: "2.0", id: 2, method: "tools/list", params: {} }),
+  });
+  const listText = await listRes.text();
+
+  function extractJson(s: string): any {
+    const lines = s.split(/\r?\n/);
+    for (const line of lines) {
+      if (line.startsWith("data:")) {
+        const raw = line.slice(5).trim();
+        if (!raw || raw === "[DONE]") continue;
+        try { return JSON.parse(raw); } catch {}
+      }
+    }
+    try { return JSON.parse(s); } catch {}
+    return { raw: s };
+  }
+
+  const listJson = extractJson(listText);
+  const tools = listJson?.result?.tools ?? [];
+  return {
+    ok: true,
+    server: "mcore-gemini-router",
+    session_id_present: Boolean(sid),
+    initialize_status: initRes.status,
+    notify_status: notifyRes.status,
+    tools_status: listRes.status,
+    tools,
+  };
+}
+
+function toOpenAIChat(model: string, content: string): any {
+  return {
+    id: "chatcmpl-" + Date.now(),
+    object: "chat.completion",
+    created: Math.floor(Date.now() / 1000),
+    model,
+    choices: [{ index: 0, message: { role: "assistant", content }, finish_reason: "stop" }],
+    usage: { prompt_tokens: 0, completion_tokens: 0, total_tokens: 0 },
+  };
+}
+
 export default {
   async fetch(request: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
     const url = new URL(request.url);
@@ -44,6 +135,48 @@ export default {
         scope: env.DOMAIN_SCOPE || "isolated-mcore",
         hasAI: Boolean(env.AI), hasAssets: Boolean(env.ASSETS),
       });
+    }
+
+    
+    if (url.pathname === "/api/mcp/tools" || url.pathname === "/api/mcp/tools/") {
+      try {
+        const result = await mcpListTools();
+        return jsonResp(result);
+      } catch (err: any) {
+        return jsonResp({ ok: false, error: String(err?.message || err) }, 500);
+      }
+    }
+
+    if (url.pathname === "/api/ops/status") {
+      return jsonResp({
+        ok: true,
+        worker: "ais-cf-ai-gw",
+        gateway: env.AI_GATEWAY_ID || "ais-mcore-gw",
+        scope: env.DOMAIN_SCOPE || "isolated-mcore",
+        hasAI: Boolean(env.AI),
+        hasAssets: Boolean(env.ASSETS),
+        note: "Edge Worker cannot run local cloudflared/ss. Use Pulse /api/live or local CLI for host tunnels/ports.",
+        timestamp_utc: new Date().toISOString(),
+      });
+    }
+
+    if (url.pathname === "/v1/chat/completions" && request.method === "POST") {
+      try {
+        const body = (await request.json().catch(() => ({}))) as Record<string, any>;
+        const model = typeof body.model === "string" && body.model.trim()
+          ? body.model.trim()
+          : "@cf/meta/llama-3.3-70b-instruct-fp8-fast";
+        const messages = Array.isArray(body.messages) ? body.messages.map((m: any) => ({
+          role: String(m?.role || "user"),
+          content: String(m?.content || ""),
+        })) : [{ role: "user", content: String(body.prompt || body.message || "") }];
+        const aiResult: any = await env.AI.run(model as any, { messages, stream: false });
+        const reply = typeof aiResult === "string" ? aiResult
+          : aiResult?.response ?? aiResult?.result?.response ?? aiResult?.choices?.[0]?.message?.content ?? "";
+        return jsonResp(toOpenAIChat(model, reply));
+      } catch (err: any) {
+        return jsonResp({ ok: false, error: String(err?.message || err) }, 500);
+      }
     }
 
     if (url.pathname === "/api/chat" && request.method === "POST") {
@@ -97,7 +230,7 @@ export default {
             ?? (aiResult as any)?.choices?.[0]?.message?.content
             ?? "";
 
-        return json({ ok: true, model, response: reply });
+        return json({ ok: true, model, response: reply, reply, choices: [{ message: { role: "assistant", content: reply } }] });
       } catch (err: any) {
         return json({ ok: false, error: String(err?.message || err) }, 500);
       }
