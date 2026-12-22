@@ -5,10 +5,10 @@
 
 // @ts-ignore — OpenNext generated file, outside this tsconfig
 import openNextWorker from "../.open-next/worker.js";
+import { SessionCoordinator } from "./session-do";
+export { SessionCoordinator };
 
 // Re-export the REAL SessionCoordinator (not OpenNext's empty stub)
-export { SessionCoordinator } from "./session-do";
-
 export interface Env {
   AI: any;
   ASSETS?: Fetcher;
