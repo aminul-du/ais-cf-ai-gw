@@ -1,5 +1,15 @@
 import { DurableObject } from "cloudflare:workers";
-export interface Env { AI: Ai; VECTORIZE: VectorizeIndex; SESSION_DO: DurableObjectNamespace; AI_GATEWAY_ID: string; DOMAIN_SCOPE?: string; }
+
+export interface Env {
+  AI: Ai;
+  VECTORIZE: VectorizeIndex;
+  SESSION_DO: DurableObjectNamespace;
+  ASSETS?: Fetcher;
+  AI_GATEWAY_ID: string;
+  DOMAIN_SCOPE?: string;
+  AISEC_ENFORCED?: string;
+}
+
 export class SessionCoordinator extends DurableObject<Env> {
   async fetch(req: Request): Promise<Response> {
     if (req.method === "POST") {
